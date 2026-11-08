@@ -429,4 +429,25 @@ return [
             ],
         ],
     ],
+
+    // The goods or services of each sector, shown as a picture on its page: [emoji, label] x 8.
+    // Names only: no prices and no stock figures, because those are different in every shop.
+    'goods' => [
+        'KIRANA_FMCG'            => [['🌾', 'Rice & Atta'], ['🥣', 'Dal & Pulses'], ['🛢️', 'Oil & Ghee'], ['🧂', 'Salt & Spices'], ['🍪', 'Biscuits & Snacks'], ['🥤', 'Cold Drinks & Tea'], ['🧼', 'Soap & Detergent'], ['🧴', 'Personal Care']],
+        'PHARMACY'               => [['💊', 'Tablets & Capsules'], ['🧴', 'Syrups'], ['🏥', 'First Aid'], ['⚕️', 'Medical Supplies'], ['🌿', 'Ayurvedic'], ['👶', 'Baby Care'], ['💪', 'Health Supplements'], ['🧼', 'Personal Care']],
+        'BUILDING_HARDWARE'      => [['🏗️', 'Cement & Sand'], ['🧱', 'Bricks & Blocks'], ['🎨', 'Paints'], ['🚽', 'Sanitaryware'], ['🚰', 'Plumbing Fittings'], ['💡', 'Electrical Fittings'], ['🔒', 'Locks & Hardware'], ['🔨', 'Tools']],
+        'MOBILE_COMPUTERS'       => [['📱', 'Mobile Phones'], ['💻', 'Laptops'], ['🔌', 'Chargers & Cables'], ['🎧', 'Earphones'], ['💾', 'Pen Drives & Storage'], ['🖱️', 'Mouse & Keyboard'], ['🛡️', 'Cases & Screen Guards'], ['🔋', 'Power Banks']],
+        'BAKERY'                 => [['🍞', 'Bread & Buns'], ['🎂', 'Cakes'], ['🧁', 'Pastries'], ['🍪', 'Cookies'], ['🥐', 'Puffs & Savouries'], ['🍩', 'Doughnuts'], ['🥖', 'Rusk & Toast'], ['🎉', 'Custom Orders']],
+        'SWEETS_MITHAI'          => [['🍬', 'Rasgulla & Sandesh'], ['🍮', 'Mishti Doi'], ['🌰', 'Kaju Katli & Ladoo'], ['🥜', 'Namkeen'], ['🥟', 'Singara & Kochuri'], ['🎁', 'Gift Boxes'], ['🧀', 'Ghee & Paneer'], ['🥛', 'Lassi & Drinks']],
+        'ELECTRICAL_ELECTRONICS' => [['🔌', 'Wires & Cables'], ['💡', 'LED Lights'], ['🔘', 'Switches & Sockets'], ['🌀', 'Fans'], ['⚡', 'MCB & Boards'], ['🔋', 'Batteries'], ['📺', 'Appliances'], ['🔧', 'Electronic Components']],
+
+        'SALON'                  => [['✂️', 'Haircut'], ['💇', 'Hair Colour'], ['🧖', 'Facial'], ['💅', 'Manicure & Pedicure'], ['💈', 'Shave & Beard'], ['💆', 'Head Massage'], ['👰', 'Bridal Makeup'], ['🧴', 'Hair Spa']],
+        'DOCTOR_CLINIC'          => [['⚕️', 'Consultation'], ['🔁', 'Follow-up Visit'], ['💉', 'Injection'], ['🏥', 'Minor Procedures'], ['📋', 'Health Check-up'], ['🏠', 'Home Visit'], ['🧪', 'Lab Tests'], ['❤️', 'ECG']],
+        'GYM'                    => [['🏋️', 'Monthly Plan'], ['📅', 'Quarterly Plan'], ['🗓️', 'Yearly Plan'], ['🏃', 'Personal Training'], ['🧘', 'Yoga Classes'], ['💪', 'Strength Training'], ['🥗', 'Diet Plan'], ['🎟️', 'Day Pass']],
+        'REPAIR_SHOP'            => [['📱', 'Mobile Repair'], ['💻', 'Laptop Repair'], ['📺', 'TV Repair'], ['❄️', 'AC Service'], ['🔌', 'Appliance Repair'], ['🔋', 'Battery Replacement'], ['🖥️', 'Screen Replacement'], ['🛠️', 'Spare Parts']],
+        'PRINTING_PRESS'         => [['📇', 'Visiting Cards'], ['📄', 'Flyers & Leaflets'], ['🏷️', 'Stickers & Labels'], ['🖼️', 'Flex & Banners'], ['📘', 'Brochures'], ['📒', 'Bill Books'], ['🗓️', 'Calendars'], ['✂️', 'Lamination & Cutting']],
+        'PHOTOGRAPHY'            => [['💍', 'Wedding Shoot'], ['🎞️', 'Pre-wedding'], ['👶', 'Baby Shoot'], ['🎂', 'Birthday & Events'], ['📸', 'Portraits'], ['🖼️', 'Photo Frames'], ['📖', 'Albums'], ['🎥', 'Video Coverage']],
+        'RESTAURANT_CAFE'        => [['☕', 'Tea & Coffee'], ['🍔', 'Burgers'], ['🍕', 'Pizza'], ['🍜', 'Noodles'], ['🍛', 'Meals & Thali'], ['🥪', 'Sandwiches'], ['🧁', 'Desserts'], ['🥤', 'Cold Drinks']],
+        'AUTOMOBILE_GARAGE'      => [['🚗', 'General Service'], ['🛢️', 'Oil & Filter'], ['🔧', 'Repairs'], ['⚙️', 'Wheel Alignment'], ['🔋', 'Battery'], ['❄️', 'AC Repair'], ['🧽', 'Car Wash & Detailing'], ['🆘', 'Roadside Help']],
+    ],
 ];

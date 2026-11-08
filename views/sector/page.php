@@ -1,9 +1,9 @@
 <?php
-/** One sector landing page. Expects $current, $c (content), $type, $engine, $hubPath, $related, $sample, $title, $desc, $canonical, $signupUrl, $faqs, $jsonLd. */
+/** One sector landing page. Expects $current, $c (content), $goods, $type, $engine, $hubPath, $related, $sample (only its total is used), $title, $desc, $canonical, $signupUrl, $faqs, $jsonLd. */
 require __DIR__ . '/layout-top.php';
 $tints = ['bg-indigo-500/15 text-indigo-300', 'bg-emerald-500/15 text-emerald-300', 'bg-amber-500/15 text-amber-300'];
 $accent = $type === 'trade' ? ['text-indigo-300', 'bg-indigo-600 hover:bg-indigo-500'] : ['text-emerald-300', 'bg-emerald-600 hover:bg-emerald-500'];
-$money = fn($v) => '₹' . rtrim(rtrim(number_format((float) $v, 2), '0'), '.');
+$goodTints = ['bg-indigo-500/15 border-indigo-400/25', 'bg-emerald-500/15 border-emerald-400/25', 'bg-amber-500/15 border-amber-400/25', 'bg-rose-500/15 border-rose-400/25', 'bg-sky-500/15 border-sky-400/25', 'bg-violet-500/15 border-violet-400/25', 'bg-teal-500/15 border-teal-400/25', 'bg-orange-500/15 border-orange-400/25'];
 ?>
   <main>
     <!-- Hero -->
@@ -25,21 +25,21 @@ $money = fn($v) => '₹' . rtrim(rtrim(number_format((float) $v, 2), '0'), '.');
             <p class="mt-4 text-xs text-slate-500">No signup needed to explore the demo. It is a shared sample business and its data may be reset.</p>
           </div>
 
-          <?php if ($sample['rows']): ?>
-          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-            <div class="flex items-center justify-between gap-3">
-              <div class="text-sm font-semibold">Ready-made list for <?= h($current['noun']) ?></div>
-              <span class="text-[11px] font-semibold rounded-full px-2.5 py-1 <?= $tints[1] ?>"><?= (int) $sample['total'] ?> items</span>
-            </div>
-            <div class="mt-3 divide-y divide-white/5 text-sm">
-              <?php foreach ($sample['rows'] as $r): ?>
-                <div class="flex items-center justify-between gap-3 py-2">
-                  <div class="min-w-0"><div class="truncate text-slate-100"><?= h($r['name']) ?></div><?php if ($r['category'] !== ''): ?><div class="text-xs text-slate-500 truncate"><?= h($r['category']) ?></div><?php endif; ?></div>
-                  <div class="shrink-0 font-semibold text-slate-200"><?= h($money($r['price'])) ?><?php if ($r['unit'] !== ''): ?><span class="text-xs font-normal text-slate-500"> / <?= h($r['unit']) ?></span><?php endif; ?></div>
+          <?php if ($goods): ?>
+          <div class="relative rounded-3xl border border-white/10 overflow-hidden p-5 sm:p-6" style="background: linear-gradient(145deg, rgba(79,70,229,.32), rgba(16,185,129,.16) 60%, rgba(245,158,11,.14))">
+            <div class="text-[11px] font-semibold tracking-widest uppercase text-white/70"><?= h($current['noun']) ?></div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold leading-tight">All of this, billed in a few taps</div>
+            <div class="mt-5 grid grid-cols-2 min-[480px]:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <?php foreach ($goods as $gi => [$ge, $gl]): ?>
+                <div class="rounded-2xl p-3 text-center border <?= $goodTints[$gi % count($goodTints)] ?>">
+                  <div class="text-3xl leading-none" aria-hidden="true"><?= $ge ?></div>
+                  <div class="mt-2 text-[12px] font-semibold leading-tight text-white/90"><?= h($gl) ?></div>
                 </div>
               <?php endforeach; ?>
             </div>
-            <p class="mt-3 text-[11px] text-slate-500">Sample items from the starter list you can import and edit. Prices, stock and GST are placeholders. Set your own.</p>
+            <?php if ($sample['total']): ?>
+              <div class="mt-5 flex items-start gap-2 text-xs text-emerald-200 font-medium"><span class="mt-0.5"><?= uiIcon('check', 'w-4 h-4') ?></span><span>A ready-made starter list of <?= (int) $sample['total'] ?> items is included. You add your own prices and stock.</span></div>
+            <?php endif; ?>
           </div>
           <?php endif; ?>
         </div>

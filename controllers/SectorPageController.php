@@ -93,6 +93,7 @@ class SectorPageController {
         $c = $current['content'];
         $related = array_values(array_filter($live, fn($s) => $s['code'] !== $current['code']));
         $sample = $this->sample($type, $current['code']);
+        $goods = self::cfg()['goods'][$current['code']] ?? [];
         $title = $c['title'];
         $desc = $c['d'];
         $canonical = $site . $current['path'];
