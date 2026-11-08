@@ -1,5 +1,5 @@
 <?php
-/** One sector landing page. Expects $current, $c (content), $goods, $type, $engine, $hubPath, $related, $sample (only its total is used), $title, $desc, $canonical, $signupUrl, $faqs, $jsonLd. */
+/** One sector landing page. Expects $current, $c (content), $goods, $photo, $type, $engine, $hubPath, $related, $sample (only its total is used), $title, $desc, $canonical, $signupUrl, $faqs, $jsonLd. */
 require __DIR__ . '/layout-top.php';
 $tints = ['bg-indigo-500/15 text-indigo-300', 'bg-emerald-500/15 text-emerald-300', 'bg-amber-500/15 text-amber-300'];
 $accent = $type === 'trade' ? ['text-indigo-300', 'bg-indigo-600 hover:bg-indigo-500'] : ['text-emerald-300', 'bg-emerald-600 hover:bg-emerald-500'];
@@ -25,21 +25,36 @@ $goodTints = ['bg-indigo-500/15 border-indigo-400/25', 'bg-emerald-500/15 border
             <p class="mt-4 text-xs text-slate-500">No signup needed to explore the demo. It is a shared sample business and its data may be reset.</p>
           </div>
 
-          <?php if ($goods): ?>
-          <div class="relative rounded-3xl border border-white/10 overflow-hidden p-5 sm:p-6" style="background: linear-gradient(145deg, rgba(79,70,229,.32), rgba(16,185,129,.16) 60%, rgba(245,158,11,.14))">
-            <div class="text-[11px] font-semibold tracking-widest uppercase text-white/70"><?= h($current['noun']) ?></div>
-            <div class="mt-1 text-xl sm:text-2xl font-extrabold leading-tight">All of this, billed in a few taps</div>
-            <div class="mt-5 grid grid-cols-2 min-[480px]:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <?php foreach ($goods as $gi => [$ge, $gl]): ?>
-                <div class="rounded-2xl p-3 text-center border <?= $goodTints[$gi % count($goodTints)] ?>">
-                  <div class="text-3xl leading-none" aria-hidden="true"><?= $ge ?></div>
-                  <div class="mt-2 text-[12px] font-semibold leading-tight text-white/90"><?= h($gl) ?></div>
+          <?php if ($goods || $photo): ?>
+          <div class="relative rounded-3xl border border-white/10 overflow-hidden" style="background: linear-gradient(145deg, rgba(79,70,229,.32), rgba(16,185,129,.16) 60%, rgba(245,158,11,.14))">
+            <?php if ($photo): ?>
+              <div class="relative aspect-[16/10] sm:aspect-[16/9] md:aspect-[16/10] lg:aspect-[16/9]">
+                <img src="<?= h($photo) ?>" alt="<?= h($current['noun']) ?>: the kind of goods you bill with <?= h(APP_NAME) ?>" width="1000" height="750" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                  <div class="text-[11px] font-semibold tracking-widest uppercase text-white/80"><?= h($current['noun']) ?></div>
+                  <div class="mt-1 text-xl sm:text-2xl font-extrabold leading-tight">All of this, billed in a few taps</div>
                 </div>
-              <?php endforeach; ?>
-            </div>
-            <?php if ($sample['total']): ?>
-              <div class="mt-5 flex items-start gap-2 text-xs text-emerald-200 font-medium"><span class="mt-0.5"><?= uiIcon('check', 'w-4 h-4') ?></span><span>A ready-made starter list of <?= (int) $sample['total'] ?> items is included. You add your own prices and stock.</span></div>
+              </div>
             <?php endif; ?>
+            <div class="p-5 sm:p-6">
+              <?php if (!$photo): ?>
+                <div class="text-[11px] font-semibold tracking-widest uppercase text-white/70"><?= h($current['noun']) ?></div>
+                <div class="mt-1 mb-5 text-xl sm:text-2xl font-extrabold leading-tight">All of this, billed in a few taps</div>
+              <?php endif; ?>
+              <div class="grid grid-cols-2 min-[480px]:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <?php foreach ($goods as $gi => [$ge, $gl]): ?>
+                  <div class="rounded-2xl p-3 text-center border <?= $goodTints[$gi % count($goodTints)] ?>">
+                    <div class="text-3xl leading-none" aria-hidden="true"><?= $ge ?></div>
+                    <div class="mt-2 text-[12px] font-semibold leading-tight text-white/90"><?= h($gl) ?></div>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+              <?php if ($sample['total']): ?>
+                <div class="mt-5 flex items-start gap-2 text-xs text-emerald-200 font-medium"><span class="mt-0.5"><?= uiIcon('check', 'w-4 h-4') ?></span><span>A ready-made starter list of <?= (int) $sample['total'] ?> items is included. You add your own prices and stock.</span></div>
+              <?php endif; ?>
+              <?php if ($photo): ?><div class="mt-3 text-[10px] text-white/40">Photo: <a class="hover:text-white/70" href="https://www.pexels.com" target="_blank" rel="noopener nofollow">Pexels</a></div><?php endif; ?>
+            </div>
           </div>
           <?php endif; ?>
         </div>

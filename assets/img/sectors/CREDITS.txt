@@ -1,0 +1,28 @@
+Sector page photos
+==================
+All photos are from Pexels (https://www.pexels.com) and used under the Pexels License,
+which allows free use, including commercial use, without attribution:
+https://www.pexels.com/license/
+
+They were cropped to 4:3 and compressed (1000 x 750). Do not present a photo as a photo of a
+real TradePOSX customer, and do not use the people or brands shown to imply endorsement.
+
+File                              Pexels photo
+--------------------------------  -----------------------------------------
+kirana-store.jpg                  https://www.pexels.com/photo/16211537/
+pharmacy-medical-store.jpg        https://www.pexels.com/photo/3873150/
+hardware-building-materials.jpg   https://www.pexels.com/photo/36003985/
+mobile-computer-shop.jpg          https://www.pexels.com/photo/18533790/
+bakery.jpg                        https://www.pexels.com/photo/8633662/
+sweet-shop-mithai.jpg             https://www.pexels.com/photo/36236282/
+electrical-electronics-shop.jpg   https://www.pexels.com/photo/28265032/
+salon.jpg                         https://www.pexels.com/photo/2301842/
+doctor-clinic.jpg                 https://www.pexels.com/photo/8376307/
+gym.jpg                           https://www.pexels.com/photo/4716814/
+repair-shop.jpg                   https://www.pexels.com/photo/7639374/
+printing-press.jpg                https://www.pexels.com/photo/40241484/
+photography-studio.jpg            https://www.pexels.com/photo/26873540/
+restaurant-cafe.jpg               https://www.pexels.com/photo/6747870/
+garage.jpg                        https://www.pexels.com/photo/35828170/
+
+Rule for later phases: file name = the page slug + .jpg. A page without a photo simply shows the goods tiles.

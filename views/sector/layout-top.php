@@ -1,5 +1,5 @@
 <?php
-/** Shared top of the public sector pages. Expects $title, $desc, $canonical; optional $jsonLd (array of schema.org objects). */
+/** Shared top of the public sector pages. Expects $title, $desc, $canonical; optional $jsonLd, $ogImage (array of schema.org objects). */
 require_once __DIR__ . '/../layouts/icons.php';
 $fullTitle = $title . ' | ' . APP_NAME;
 ?>
@@ -16,7 +16,7 @@ $fullTitle = $title . ' | ' . APP_NAME;
 <meta property="og:title" content="<?= h($fullTitle) ?>">
 <meta property="og:description" content="<?= h($desc) ?>">
 <meta property="og:url" content="<?= h($canonical) ?>">
-<meta name="twitter:card" content="summary">
+<?php if (!empty($ogImage)): ?><meta property="og:image" content="<?= h($ogImage) ?>"><meta name="twitter:card" content="summary_large_image"><?php else: ?><meta name="twitter:card" content="summary"><?php endif; ?>
 <link rel="manifest" href="/assets/manifest.webmanifest">
 <link rel="icon" href="/assets/img/icons/icon-192.png">
 <meta name="theme-color" content="#020617">

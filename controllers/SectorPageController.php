@@ -94,6 +94,9 @@ class SectorPageController {
         $related = array_values(array_filter($live, fn($s) => $s['code'] !== $current['code']));
         $sample = $this->sample($type, $current['code']);
         $goods = self::cfg()['goods'][$current['code']] ?? [];
+        // One photo per page: assets/img/sectors/{slug}.jpg (see CREDITS.txt there). No file = the goods tiles alone.
+        $photo = is_file(ROOT_PATH . '/assets/img/sectors/' . $current['slug'] . '.jpg') ? '/assets/img/sectors/' . $current['slug'] . '.jpg' : '';
+        $ogImage = $photo ? $site . $photo : '';
         $title = $c['title'];
         $desc = $c['d'];
         $canonical = $site . $current['path'];
