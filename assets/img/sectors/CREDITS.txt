@@ -16,7 +16,8 @@ mobile-computer-shop.jpg          https://www.pexels.com/photo/18533790/
 bakery.jpg                        https://www.pexels.com/photo/8633662/
 sweet-shop-mithai.jpg             https://www.pexels.com/photo/36236282/
 electrical-electronics-shop.jpg   https://www.pexels.com/photo/28265032/
-salon.jpg                         https://www.pexels.com/photo/2301842/
+salon.jpg                         NOT Pexels: image supplied by Arun (Apex7tech) on 2026-11-08 (bridal makeup scene, resized to 906 x 506).
+                                  The page shows no Pexels credit for it (config 'own_photos'). Check its source/licence if it came from a stock site.
 doctor-clinic.jpg                 https://www.pexels.com/photo/8376307/
 gym.jpg                           https://www.pexels.com/photo/4716814/
 repair-shop.jpg                   https://www.pexels.com/photo/7639374/

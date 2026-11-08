@@ -53,7 +53,7 @@ $goodTints = ['bg-indigo-500/15 border-indigo-400/25', 'bg-emerald-500/15 border
               <?php if ($sample['total']): ?>
                 <div class="mt-5 flex items-start gap-2 text-xs text-emerald-200 font-medium"><span class="mt-0.5"><?= uiIcon('check', 'w-4 h-4') ?></span><span>A ready-made starter list of <?= (int) $sample['total'] ?> items is included. You add your own prices and stock.</span></div>
               <?php endif; ?>
-              <?php if ($photo): ?><div class="mt-3 text-[10px] text-white/40">Photo: <a class="hover:text-white/70" href="https://www.pexels.com" target="_blank" rel="noopener nofollow">Pexels</a></div><?php endif; ?>
+              <?php if ($photo && !$ownPhoto): ?><div class="mt-3 text-[10px] text-white/40">Photo: <a class="hover:text-white/70" href="https://www.pexels.com" target="_blank" rel="noopener nofollow">Pexels</a></div><?php endif; ?>
             </div>
           </div>
           <?php endif; ?>

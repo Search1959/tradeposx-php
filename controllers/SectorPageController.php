@@ -97,6 +97,7 @@ class SectorPageController {
         // One photo per page: assets/img/sectors/{slug}.jpg (see CREDITS.txt there). No file = the goods tiles alone.
         $photo = is_file(ROOT_PATH . '/assets/img/sectors/' . $current['slug'] . '.jpg') ? '/assets/img/sectors/' . $current['slug'] . '.jpg' : '';
         $ogImage = $photo ? $site . $photo : '';
+        $ownPhoto = !empty(self::cfg()['own_photos'][$current['slug']]);   // supplied by the owner, so no Pexels credit
         $title = $c['title'];
         $desc = $c['d'];
         $canonical = $site . $current['path'];

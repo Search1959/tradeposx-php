@@ -16,6 +16,9 @@ return [
     'live_phase' => 1,
     'updated'    => '2026-11-08',
 
+    // Photos supplied by the owner instead of Pexels (slug => true): no "Photo: Pexels" credit is shown under them.
+    'own_photos' => ['salon' => true],
+
     // Which sectors belong to which phase, in the order they will be written.
     'phases' => [
         1 => ['KIRANA_FMCG', 'PHARMACY', 'BUILDING_HARDWARE', 'MOBILE_COMPUTERS', 'BAKERY', 'SWEETS_MITHAI', 'ELECTRICAL_ELECTRONICS',
