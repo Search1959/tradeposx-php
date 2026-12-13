@@ -199,7 +199,7 @@ $sidebarNav = ob_get_clean();
         <div class="text-[11px] text-slate-500 truncate leading-tight"><?= h($org['name'] ?? APP_NAME) ?></div>
       </div>
       <span class="text-[11px] font-medium px-2 py-1 rounded-full <?= $accentSoft ?>"><?= $isTrade ? 'Trade' : 'Service' ?></span>
-      <a href="<?= $base ?>/settings" aria-label="Account and password" class="w-8 h-8 rounded-full <?= $accentBg ?> text-white text-sm font-semibold flex items-center justify-center"><?= h($userInitial) ?></a>
+      <a href="<?= $base ?>/settings" aria-label="Account and password" class="w-10 h-10 md:w-8 md:h-8 rounded-full <?= $accentBg ?> text-white text-sm font-semibold flex items-center justify-center"><?= h($userInitial) ?></a>
     </header>
 
     <!-- Desktop top bar -->

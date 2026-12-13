@@ -16,10 +16,30 @@ $apptTone = ['Scheduled' => 'bg-sky-50 text-sky-700', 'In-Progress' => 'bg-amber
     <div class="text-xs text-slate-500"><?= date('l, j F Y') ?></div>
     <h1 class="text-xl sm:text-2xl font-bold text-slate-900"><?= h($greeting) ?>, <?= h($firstName) ?></h1>
   </div>
-  <div class="grid grid-cols-3 sm:flex gap-2">
-    <a href="<?= $base ?>/service-invoices/new" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm"><?= uiIcon('receipt', 'w-5 h-5') ?>New Bill</a>
-    <a href="<?= $base ?>/job-cards/new" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold rounded-xl px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm"><?= uiIcon('wrench', 'w-5 h-5') ?>Job Card</a>
-    <a href="<?= $base ?>/appointments/new" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold rounded-xl px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm"><?= uiIcon('calendar', 'w-5 h-5') ?>Booking</a>
+  <!-- Phone: four big tiles, easy to hit with a thumb -->
+  <div class="grid grid-cols-2 gap-3 sm:hidden">
+    <a href="<?= $base ?>/service-invoices/new" class="flex flex-col gap-3 rounded-2xl bg-emerald-600 p-4 text-white shadow-sm active:bg-emerald-700">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20"><?= uiIcon('receipt', 'w-6 h-6') ?></span>
+      <span><span class="block text-base font-bold leading-tight">New Bill</span><span class="block text-xs text-emerald-100">Bill a customer</span></span>
+    </a>
+    <a href="<?= $base ?>/job-cards/new" class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm active:bg-slate-50">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><?= uiIcon('wrench', 'w-6 h-6') ?></span>
+      <span><span class="block text-base font-bold leading-tight text-slate-900">Job Card</span><span class="block text-xs text-slate-500">Take in a job</span></span>
+    </a>
+    <a href="<?= $base ?>/appointments/new" class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm active:bg-slate-50">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600"><?= uiIcon('calendar', 'w-6 h-6') ?></span>
+      <span><span class="block text-base font-bold leading-tight text-slate-900">Booking</span><span class="block text-xs text-slate-500">Book an appointment</span></span>
+    </a>
+    <a href="<?= $base ?>/service-invoices" class="flex flex-col gap-3 rounded-2xl border <?= $serviceOutstanding > 0 ? 'border-amber-200 bg-amber-50' : 'border-slate-200 bg-white' ?> p-4 shadow-sm active:bg-amber-100">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl <?= $serviceOutstanding > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-50 text-emerald-600' ?>"><?= uiIcon('cash', 'w-6 h-6') ?></span>
+      <span><span class="block text-base font-bold leading-tight <?= $serviceOutstanding > 0 ? 'text-amber-800' : 'text-slate-900' ?>">Collect dues</span><span class="block text-xs <?= $serviceOutstanding > 0 ? 'text-amber-700' : 'text-slate-500' ?>"><?= $serviceOutstanding > 0 ? h(formatCurrency($serviceOutstanding)) . ' to collect' : 'Nothing pending' ?></span></span>
+    </a>
+  </div>
+  <!-- Tablet / desktop: the compact buttons -->
+  <div class="hidden sm:flex gap-2">
+    <a href="<?= $base ?>/service-invoices/new" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl px-4 py-2.5 text-sm"><?= uiIcon('receipt', 'w-5 h-5') ?>New Bill</a>
+    <a href="<?= $base ?>/job-cards/new" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl px-4 py-2.5 text-sm"><?= uiIcon('wrench', 'w-5 h-5') ?>Job Card</a>
+    <a href="<?= $base ?>/appointments/new" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl px-4 py-2.5 text-sm"><?= uiIcon('calendar', 'w-5 h-5') ?>Booking</a>
   </div>
 </div>
 
